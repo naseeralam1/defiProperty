@@ -1,0 +1,13 @@
+Backend Fixes:
+- Enabled parsing of JSON and URL-encoded request bodies in `server/app.js`.
+- Replaced hardcoded sensitive information in `server/config/config.js` with environment variable lookups for improved security and configurability.
+- Added missing MongoDB connection logic in `server/app.js`, ensuring the backend can connect to the database.
+
+Smart Contract Fixes:
+- Corrected a critical access control and logic error in the `anyWithdrawFromTransaction` function within `contracts/HomeTransaction.sol`, ensuring proper state transitions and fund distribution after a transaction deadline.
+- Added a `HomeTransactionCreated` event in `contracts/Factory.sol` and emitted it upon new `HomeTransaction` contract creation, enhancing off-chain monitoring capabilities.
+
+Basic Tests Added:
+- `server/tests/db.test.js`: A script to verify successful connection to the MongoDB database.
+- `server/tests/api.test.js`: A script to check the responsiveness and basic functionality of the main API endpoint.
+- `contracts/tests/deployment.test.js`: A script to verify the deployment of the `Factory` smart contract and interaction with its `getInstanceCount` view function using `ethers.js`. Note: This test assumes a local Ethereum network is running and uses placeholder ABI/Bytecode, as a full Solidity build pipeline was not in scope.
